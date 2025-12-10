@@ -1,256 +1,434 @@
 <!DOCTYPE html>
 <html lang="es">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Estamos Libres</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@400;700&display=swap"
-    rel="stylesheet" />
-  <link rel="stylesheet" href="./css/style.css" />
-</head>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Estamos Libres</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./css/style.css" />
+  </head>
 
-<body class="body-index">
+  <body class="body-index">
+    <header class="text-center py-3 shadow-sm">
+      <div class="logo-container mb-3">
+        <img src="./imagenes/logo (1).png" alt="Logo" class="img-logo" />
+      </div>
+      <nav>
+        <ul class="nav justify-content-center flex-wrap">
+          <li class="nav-item">
+            <a class="nav-link" href="./index.html">Inicio</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="./Contacto.html">Contacto</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="./tienda.html">Tienda</a>
+          </li>
+          <li class="nav-item">
+            <a
+              class="nav-link position-relative"
+              href="#"
+              onclick="toggleCart()"
+            >
+              <i class="fas fa-shopping-cart"></i>
+              <span
+                class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger"
+                id="cart-count"
+                >0</span
+              >
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </header>
 
-  <header class="text-center py-3 shadow-sm">
-    <div class="logo-container mb-3">
-      <img src="./imagenes/logo (1).png" alt="Logo" class="img-logo" />
-    </div>
-    <nav>
-      <ul class="nav justify-content-center flex-wrap">
-        <li class="nav-item"><a class="nav-link" href="./index.html">Inicio</a></li>
-        <li class="nav-item"><a class="nav-link" href="./Contacto.html">Contacto</a></li>
-        <li class="nav-item"><a class="nav-link" href="./tienda.html">Tienda</a></li>
-        <li class="nav-item">
-          <a class="nav-link position-relative" href="#" onclick="toggleCart()">
-            <i class="fas fa-shopping-cart"></i>
-            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger"
-              id="cart-count">0</span>
-          </a>
-        </li>
-      </ul>
-    </nav>
-  </header>
+    <main class="container my-4">
+      <section class="text-center my-5">
+        <h1 class="contact-title">Productos</h1>
+      </section>
 
-  <main class="container my-4">
-    <section class="text-center my-5">
-      <h1 class="contact-title">Productos</h1>
-    </section>
+      <div class="row row-cols-1 row-cols-md-3 g-4">
+        <div class="col">
+          <div class="card h-100">
+            <div
+              id="carouselCard1"
+              class="carousel slide"
+              data-bs-ride="carousel"
+            >
+              <div class="carousel-inner">
+                <div class="carousel-item active">
+                  <img
+                    src="./imagenes/pokemon-blanca.png"
+                    class="d-block w-100"
+                    alt="pokemon-blanca"
+                  />
+                </div>
+              </div>
+            </div>
+            <div class="card-body text-center">
+              <h5 class="card-title">Pokemon</h5>
+              <p class="card-text">Remera blanca de Pokemon</p>
+              <button
+                class="btn btn-primary"
+                onclick="addToCart('Pokemon', 1); window.location.href='./tienda.html';"
+              >
+                🛒 Comprar
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="col">
+          <div class="card h-100">
+            <div
+              id="carouselCard2"
+              class="carousel slide"
+              data-bs-ride="carousel"
+            >
+              <div class="carousel-inner">
+                <div class="carousel-item active">
+                  <img
+                    src="./imagenes/pokemon-gris.jpg"
+                    class="d-block w-100"
+                    alt="pokemon-gris"
+                  />
+                </div>
+              </div>
+            </div>
+            <div class="card-body text-center">
+              <h5 class="card-title">Pokebola</h5>
+              <p class="card-text">Remera gris de la Pokebola</p>
+              <button
+                class="btn btn-primary"
+                onclick="addToCart('Pokemon', 1); window.location.href='./tienda.html';"
+              >
+                🛒 Comprar
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="col">
+          <div class="card h-100">
+            <div
+              id="carouselCard3"
+              class="carousel slide"
+              data-bs-ride="carousel"
+            >
+              <div class="carousel-inner">
+                <div class="carousel-item active">
+                  <img
+                    src="./imagenes/pokemon-negra.jpg"
+                    class="d-block w-100"
+                    alt="pokemon-negra"
+                  />
+                </div>
+              </div>
+            </div>
+            <div class="card-body text-center">
+              <h5 class="card-title">Pokebolas</h5>
+              <p class="card-text">Remera negra de Pokebolas</p>
+              <button
+                class="btn btn-primary"
+                onclick="addToCart('Pokemon', 1); window.location.href='./tienda.html';"
+              >
+                🛒 Comprar
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="col">
+          <div class="card h-100">
+            <div
+              id="carouselCard4"
+              class="carousel slide"
+              data-bs-ride="carousel"
+            >
+              <div class="carousel-inner">
+                <div class="carousel-item active">
+                  <img
+                    src="./imagenes/dragon ball-negra.png"
+                    class="d-block w-100"
+                    alt="Dragon Ball"
+                  />
+                </div>
+              </div>
+            </div>
+            <div class="card-body text-center">
+              <h5 class="card-title">Dragon Ball</h5>
+              <p class="card-text">Remera negra con diseño Dragon Ball</p>
+              <button
+                class="btn btn-primary"
+                onclick="addToCart('Pokemon', 1); window.location.href='./tienda.html';"
+              >
+                🛒 Comprar
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="col">
+          <div class="card h-100">
+            <div
+              id="carouselCard5"
+              class="carousel slide"
+              data-bs-ride="carousel"
+            >
+              <div class="carousel-inner">
+                <div class="carousel-item active">
+                  <img
+                    src="./imagenes/goku super sayain-negra.jpeg"
+                    class="d-block w-100"
+                    alt="Goku"
+                  />
+                </div>
+              </div>
+            </div>
+            <div class="card-body text-center">
+              <h5 class="card-title">Goku Super Sayain</h5>
+              <p class="card-text">Remera negra con Goku Super Sayain</p>
+              <button
+                class="btn btn-primary"
+                onclick="addToCart('Pokemon', 1); window.location.href='./tienda.html';"
+              >
+                🛒 Comprar
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="col">
+          <div class="card h-100">
+            <div
+              id="carouselCard6"
+              class="carousel slide"
+              data-bs-ride="carousel"
+            >
+              <div class="carousel-inner">
+                <div class="carousel-item active">
+                  <img
+                    src="./imagenes/gohan super sayain 2-bordo.jpeg"
+                    class="d-block w-100"
+                    alt="Gohan"
+                  />
+                </div>
+              </div>
+            </div>
+            <div class="card-body text-center">
+              <h5 class="card-title">Gohan</h5>
+              <p class="card-text">Gohan Super Sayain color bordo</p>
+              <button
+                class="btn btn-primary"
+                onclick="addToCart('Pokemon', 1); window.location.href='./tienda.html';"
+              >
+                🛒 Comprar
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="col">
+          <div class="card h-100">
+            <div
+              id="carouselCard7"
+              class="carousel slide"
+              data-bs-ride="carousel"
+            >
+              <div class="carousel-inner">
+                <div class="carousel-item active">
+                  <img
+                    src="./imagenes/kimetsu-blanca.webp"
+                    class="d-block w-100"
+                    alt="Kimetsu"
+                  />
+                </div>
+              </div>
+            </div>
+            <div class="card-body text-center">
+              <h5 class="card-title">Kimetsu</h5>
+              <p class="card-text">Remera blanca de Kimetsu</p>
+              <button
+                class="btn btn-primary"
+                onclick="addToCart('Pokemon', 1); window.location.href='./tienda.html';"
+              >
+                🛒 Comprar
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="col">
+          <div class="card h-100">
+            <div
+              id="carouselCard8"
+              class="carousel slide"
+              data-bs-ride="carousel"
+            >
+              <div class="carousel-inner">
+                <div class="carousel-item active">
+                  <img
+                    src="./imagenes/kimetsu-tanjiro-negra.jpg"
+                    class="d-block w-100"
+                    alt="Tanjiro"
+                  />
+                </div>
+              </div>
+            </div>
+            <div class="card-body text-center">
+              <h5 class="card-title">Tanjiro</h5>
+              <p class="card-text">Remera Kimetsu - Tanjiro color negra</p>
+              <button
+                class="btn btn-primary"
+                onclick="addToCart('Pokemon', 1); window.location.href='./tienda.html';"
+              >
+                🛒 Comprar
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="col">
+          <div class="card h-100">
+            <div
+              id="carouselCard9"
+              class="carousel slide"
+              data-bs-ride="carousel"
+            >
+              <div class="carousel-inner">
+                <div class="carousel-item active">
+                  <img
+                    src="./imagenes/kimetsu-shinobu-negra.webp"
+                    class="d-block w-100"
+                    alt="Shinobu"
+                  />
+                </div>
+              </div>
+            </div>
+            <div class="card-body text-center">
+              <h5 class="card-title">Shinobu</h5>
+              <p class="card-text">Remera Kimetsu - Shinobu color negra</p>
+              <button
+                class="btn btn-primary"
+                onclick="addToCart('Pokemon', 1); window.location.href='./tienda.html';"
+              >
+                🛒 Comprar
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="col">
+          <div class="card h-100">
+            <div
+              id="carouselCard10"
+              class="carousel slide"
+              data-bs-ride="carousel"
+            >
+              <div class="carousel-inner">
+                <div class="carousel-item active">
+                  <img
+                    src="./imagenes/naturo-negra.jpg"
+                    class="d-block w-100"
+                    alt="Naruto negra"
+                  />
+                </div>
+              </div>
+            </div>
+            <div class="card-body text-center">
+              <h5 class="card-title">Naruto</h5>
+              <p class="card-text">Remera negra de Naruto</p>
+              <button
+                class="btn btn-primary"
+                onclick="addToCart('Pokemon', 1); window.location.href='./tienda.html';"
+              >
+                🛒 Comprar
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="col">
+          <div class="card h-100">
+            <div
+              id="carouselCard11"
+              class="carousel slide"
+              data-bs-ride="carousel"
+            >
+              <div class="carousel-inner">
+                <div class="carousel-item active">
+                  <img
+                    src="./imagenes/naruto-hitachi-gris.jpeg"
+                    class="d-block w-100"
+                    alt="Naruto gris"
+                  />
+                </div>
+              </div>
+            </div>
+            <div class="card-body text-center">
+              <h5 class="card-title">Naruto</h5>
+              <p class="card-text">Remera gris de Naruto</p>
+              <button
+                class="btn btn-primary"
+                onclick="addToCart('Pokemon', 1); window.location.href='./tienda.html';"
+              >
+                🛒 Comprar
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="col">
+          <div class="card h-100">
+            <div
+              id="carouselCard12"
+              class="carousel slide"
+              data-bs-ride="carousel"
+            >
+              <div class="carousel-inner">
+                <div class="carousel-item active">
+                  <img
+                    src="./imagenes/naruto-hitachi-blanca.jpg"
+                    class="d-block w-100"
+                    alt="Naruto blanca"
+                  />
+                </div>
+              </div>
+            </div>
+            <div class="card-body text-center">
+              <h5 class="card-title">Naruto</h5>
+              <p class="card-text">Remera blanca de Naruto</p>
+              <button
+                class="btn btn-primary"
+                onclick="addToCart('Pokemon', 1); window.location.href='./tienda.html';"
+              >
+                🛒 Comprar
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
 
-   
-    <div class="row row-cols-1 row-cols-md-3 g-4">
-      <div class="col">
-        <div class="card h-100">
-          <div id="carouselCard1" class="carousel slide" data-bs-ride="carousel">
-            <div class="carousel-inner">
-              <div class="carousel-item active">
-                <img src="./imagenes/pokemon-blanca.png" class="d-block w-100" alt="pokemon-blanca" />
-              </div>
-            </div>
-          </div>
-          <div class="card-body text-center">
-            <h5 class="card-title">Pokemon</h5>
-            <p class="card-text">Remera blanca de Pokemon</p>
-            <a href="./tienda.html" class="btn btn-primary">🛒 Comprar</a>
-          </div>
-        </div>
+    <footer class="footer-index">
+      <h1 class="text-content">Estamos Libres</h1>
+      <p class="text-content">Creamos un arte único...</p>
+      <div class="social-icons">
+        <i class="fab fa-instagram"></i>
+        <i class="fas fa-envelope"></i>
+        <i class="fab fa-facebook"></i>
       </div>
-      <div class="col">
-        <div class="card h-100">
-          <div id="carouselCard2" class="carousel slide" data-bs-ride="carousel">
-            <div class="carousel-inner">
-              <div class="carousel-item active">
-                <img src="./imagenes/pokemon-gris.jpg" class="d-block w-100" alt="pokemon-gris" />
-              </div>
-            </div>
-          </div>
-          <div class="card-body text-center">
-            <h5 class="card-title">Pokebola</h5>
-            <p class="card-text">Remera gris de la Pokebola</p>
-            <a href="./tienda.html" class="btn btn-primary">🛒 Comprar</a>
-          </div>
-        </div>
-      </div>
-      <div class="col">
-        <div class="card h-100">
-          <div id="carouselCard3" class="carousel slide" data-bs-ride="carousel">
-            <div class="carousel-inner">
-              <div class="carousel-item active">
-                <img src="./imagenes/pokemon-negra.jpg" class="d-block w-100" alt="pokemon-negra" />
-              </div>
-            </div>
-          </div>
-          <div class="card-body text-center">
-            <h5 class="card-title">Pokebolas</h5>
-            <p class="card-text">Remera negra de Pokebolas</p>
-            <a href="./tienda.html" class="btn btn-primary">🛒 Comprar</a>
-          </div>
-        </div>
-      </div>
-      <div class="col">
-        <div class="card h-100">
-          <div id="carouselCard4" class="carousel slide" data-bs-ride="carousel">
-            <div class="carousel-inner">
-              <div class="carousel-item active">
-                <img src="./imagenes/dragon ball-negra.png" class="d-block w-100" alt="Dragon Ball" />
-              </div>
-            </div>
-          </div>
-          <div class="card-body text-center">
-            <h5 class="card-title">Dragon Ball</h5>
-            <p class="card-text">Remera negra con diseño Dragon Ball</p>
-            <a href="./tienda.html" class="btn btn-primary">🛒 Comprar</a>
-          </div>
-        </div>
-      </div>
-      <div class="col">
-        <div class="card h-100">
-          <div id="carouselCard5" class="carousel slide" data-bs-ride="carousel">
-            <div class="carousel-inner">
-              <div class="carousel-item active">
-                <img src="./imagenes/goku super sayain-negra.jpeg" class="d-block w-100" alt="Goku" />
-              </div>
-            </div>
-          </div>
-          <div class="card-body text-center">
-            <h5 class="card-title">Goku Super Sayain</h5>
-            <p class="card-text">Remera negra con Goku Super Sayain</p>
-            <a href="./tienda.html" class="btn btn-primary">🛒 Comprar</a>
-          </div>
-        </div>
-      </div>
-      <div class="col">
-        <div class="card h-100">
-          <div id="carouselCard6" class="carousel slide" data-bs-ride="carousel">
-            <div class="carousel-inner">
-              <div class="carousel-item active">
-                <img src="./imagenes/gohan super sayain 2-bordo.jpeg" class="d-block w-100" alt="Gohan" />
-              </div>
-            </div>
-          </div>
-          <div class="card-body text-center">
-            <h5 class="card-title">Gohan</h5>
-            <p class="card-text">Gohan Super Sayain color bordo</p>
-            <a href="./tienda.html" class="btn btn-primary">🛒 Comprar</a>
-          </div>
-        </div>
-      </div>
-      <div class="col">
-        <div class="card h-100">
-          <div id="carouselCard7" class="carousel slide" data-bs-ride="carousel">
-            <div class="carousel-inner">
-              <div class="carousel-item active">
-                <img src="./imagenes/kimetsu-blanca.webp" class="d-block w-100" alt="Kimetsu" />
-              </div>
-            </div>
-          </div>
-          <div class="card-body text-center">
-            <h5 class="card-title">Kimetsu</h5>
-            <p class="card-text">Remera blanca de Kimetsu</p>
-            <a href="./tienda.html" class="btn btn-primary">🛒 Comprar</a>
-          </div>
-        </div>
-      </div>
-      <div class="col">
-        <div class="card h-100">
-          <div id="carouselCard8" class="carousel slide" data-bs-ride="carousel">
-            <div class="carousel-inner">
-              <div class="carousel-item active">
-                <img src="./imagenes/kimetsu-tanjiro-negra.jpg" class="d-block w-100" alt="Tanjiro" />
-              </div>
-            </div>
-          </div>
-          <div class="card-body text-center">
-            <h5 class="card-title">Tanjiro</h5>
-            <p class="card-text">Remera Kimetsu - Tanjiro color negra</p>
-            <a href="./tienda.html" class="btn btn-primary">🛒 Comprar</a>
-          </div>
-        </div>
-      </div>
-      <div class="col">
-        <div class="card h-100">
-          <div id="carouselCard9" class="carousel slide" data-bs-ride="carousel">
-            <div class="carousel-inner">
-              <div class="carousel-item active">
-                <img src="./imagenes/kimetsu-shinobu-negra.webp" class="d-block w-100" alt="Shinobu" />
-              </div>
-            </div>
-          </div>
-          <div class="card-body text-center">
-            <h5 class="card-title">Shinobu</h5>
-            <p class="card-text">Remera Kimetsu - Shinobu color negra</p>
-            <a href="./tienda.html" class="btn btn-primary">🛒 Comprar</a>
-          </div>
-        </div>
-      </div>
-      <div class="col">
-        <div class="card h-100">
-          <div id="carouselCard10" class="carousel slide" data-bs-ride="carousel">
-            <div class="carousel-inner">
-              <div class="carousel-item active">
-                <img src="./imagenes/naturo-negra.jpg" class="d-block w-100" alt="Naruto negra" />
-              </div>
-            </div>
-          </div>
-          <div class="card-body text-center">
-            <h5 class="card-title">Naruto</h5>
-            <p class="card-text">Remera negra de Naruto</p>
-            <a href="./tienda.html" class="btn btn-primary">🛒 Comprar</a>
-          </div>
-        </div>
-      </div>
-      <div class="col">
-        <div class="card h-100">
-          <div id="carouselCard11" class="carousel slide" data-bs-ride="carousel">
-            <div class="carousel-inner">
-              <div class="carousel-item active">
-                <img src="./imagenes/naruto-hitachi-gris.jpeg" class="d-block w-100" alt="Naruto gris" />
-              </div>
-            </div>
-          </div>
-          <div class="card-body text-center">
-            <h5 class="card-title">Naruto</h5>
-            <p class="card-text">Remera gris de Naruto</p>
-            <a href="./tienda.html" class="btn btn-primary">🛒 Comprar</a>
-          </div>
-        </div>
-      </div>
-      <div class="col">
-        <div class="card h-100">
-          <div id="carouselCard12" class="carousel slide" data-bs-ride="carousel">
-            <div class="carousel-inner">
-              <div class="carousel-item active">
-                <img src="./imagenes/naruto-hitachi-blanca.jpg" class="d-block w-100" alt="Naruto blanca" />
-              </div>
-            </div>
-          </div>
-          <div class="card-body text-center">
-            <h5 class="card-title">Naruto</h5>
-            <p class="card-text">Remera blanca de Naruto</p>
-            <a href="./tienda.html" class="btn btn-primary">🛒 Comprar</a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </main>
-
-  <footer class="footer-index">
-    <h1 class="text-content">Estamos Libres</h1>
-    <p class="text-content">Creamos un arte único...</p>
-    <div class="social-icons">
-      <i class="fab fa-instagram"></i>
-      <i class="fas fa-envelope"></i>
-      <i class="fab fa-facebook"></i>
-    </div>
-    <p class="text-content">
-      Desarrollador: Aramayo Hugo - 2025 <br />
-      <a href="mailto:hugocarlosaramayo@gmail.com">hugocarlosaramayo@gmail.com</a>
-    </p>
-  </footer>
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-</body>
+      <p class="text-content">
+        Desarrollador: Aramayo Hugo - 2025 <br />
+        <a href="mailto:hugocarlosaramayo@gmail.com"
+          >hugocarlosaramayo@gmail.com</a
+        >
+      </p>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="./js/script.js"></script>
+    <script src="./js/tienda.js"></script>
+  </body>
 </html>
